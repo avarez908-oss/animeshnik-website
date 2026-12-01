@@ -126,13 +126,12 @@ def top_anime():
     )
 
   
+
 @app.route("/ongoing")
 def ongoing():
-    ongoing_list = [1, 2, 5, 6]
-
     ongoing_animes = [
-        next(item for item in animes if item["id"] == anime_id)
-        for anime_id in ongoing_list
+        item for item in animes
+        if item["status"] == "Ongoing"
     ]
 
     return render_template(
@@ -142,6 +141,7 @@ def ongoing():
         genres=genres,
         selected_genre=""
     )
+
     
 @app.route("/anime/<int:anime_id>")
 def anime_detail(anime_id):
