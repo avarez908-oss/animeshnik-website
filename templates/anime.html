@@ -26,15 +26,31 @@
         Sevimli animelaringizni shu yerdan toping.
     </p>
 
-    <form action="/anime" method="GET" class="search-form">
+    
+<form action="/anime" method="GET" class="search-form">
+
     <input
         type="search"
         name="q"
         placeholder="Anime nomini yozing..."
         value="{{ query }}"
     >
+
+    <select name="genre" class="genre-select">
+        <option value="">Barcha janrlar</option>
+
+        {% for genre in genres %}
+        <option value="{{ genre }}"
+            {% if selected_genre == genre %}selected{% endif %}>
+            {{ genre }}
+        </option>
+        {% endfor %}
+    </select>
+
     <button type="submit">Qidirish</button>
-    </form>
+
+</form>
+
 
     {% if animes %}
 
