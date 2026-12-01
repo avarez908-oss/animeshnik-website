@@ -129,8 +129,18 @@ def top_anime():
 
 @app.route("/ongoing")
 def ongoing():
-    return "ONGOING TEST — YANGI KOD ISHLAYAPTI"
+    ongoing_animes = [
+        item for item in animes
+        if item["status"] == "Ongoing"
+    ]
 
+    return render_template(
+        "anime.html",
+        animes=ongoing_animes,
+        query="",
+        genres=genres,
+        selected_genre=""
+    )
     
 @app.route("/anime/<int:anime_id>")
 def anime_detail(anime_id):
