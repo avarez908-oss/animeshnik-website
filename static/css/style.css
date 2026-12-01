@@ -220,3 +220,68 @@ footer {
         gap: 12px;
     }
 }
+
+.catalog-description {
+    color: var(--muted);
+    margin: -12px 0 25px;
+}
+
+.anime-link {
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+.anime-detail {
+    margin: 35px 5%;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--red);
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.detail-content {
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+    background: #151522;
+    padding: 25px;
+    border-radius: 16px;
+}
+
+.detail-poster {
+    width: 280px;
+    max-width: 40%;
+    border-radius: 12px;
+}
+
+.detail-info h1 {
+    font-size: 35px;
+    margin: 18px 0;
+}
+
+.detail-genre,
+.detail-description {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.watch-btn:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .detail-content {
+        flex-direction: column;
+    }
+
+    .detail-poster {
+        width: 100%;
+        max-width: 100%;
+    }
+}
