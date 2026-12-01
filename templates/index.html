@@ -12,13 +12,23 @@
 
 <header class="navbar">
     <a href="/" class="logo">ANIMESHNIK<span>.UZB</span></a>
+
     <nav>
         <a href="/">Bosh sahifa</a>
         <a href="/anime">Animelar</a>
-        <a href="#top">Top anime</a>
-        <a href="#ongoing">Ongoing</a>
+        <a href="/anime">Top anime</a>
+        <a href="/anime">Ongoing</a>
     </nav>
-    <button class="search-btn">⌕</button>
+
+    <form action="/anime" method="GET" class="nav-search">
+        <input
+            type="search"
+            name="q"
+            placeholder="Anime qidirish..."
+            aria-label="Anime nomini qidirish"
+        >
+        <button type="submit">⌕</button>
+    </form>
 </header>
 
 <main>
@@ -30,6 +40,7 @@
                 Sevimli animelaringizni o‘zbek tilida kashf eting.
             </p>
             <a href="/anime" class="watch-btn">▶ Tomosha qilish</a>
+
             <div class="hero-dots">
                 <button class="active" data-slide="0"></button>
                 <button data-slide="1"></button>
@@ -40,6 +51,7 @@
 
     <section class="anime-section" id="top">
         <h2>🔥 Mashhur animelar</h2>
+
         <div class="anime-grid">
             <article class="anime-card">
                 <img src="{{ url_for('static', filename='images/anime-1.jpg') }}" alt="Anime 1">
@@ -64,6 +76,6 @@
 
 <footer>© 2026 ANIMESHNIK.UZB</footer>
 
-<script src="{{ url_for('static', filename='js/main.js') }}?v=2"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}?v=3"></script>
 </body>
 </html>
