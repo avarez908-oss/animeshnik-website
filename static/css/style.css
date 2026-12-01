@@ -360,3 +360,49 @@ footer {
 .search-form button {
     cursor: pointer;
 }
+
+.nav-search {
+    display: flex;
+    align-items: center;
+    background: #151522;
+    border: 1px solid #35354a;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 230px;
+    flex-shrink: 0;
+}
+
+.nav-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+.nav-search input::placeholder {
+    color: #999;
+}
+
+.nav-search button {
+    padding: 10px 15px;
+    border: none;
+    background: var(--red);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .nav-search {
+        order: 2;
+        width: 160px;
+    }
+
+    .navbar nav {
+        order: 3;
+    }
+}
