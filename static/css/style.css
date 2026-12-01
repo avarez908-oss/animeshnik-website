@@ -406,3 +406,38 @@ footer {
         order: 3;
     }
 }
+
+/* ANIMESHNIK — Janr tanlash menyusi */
+
+.genre-select {
+    padding: 13px;
+    background: #151522;
+    color: white;
+    border: 1px solid #35354a;
+    border-radius: 9px;
+    outline: none;
+    cursor: pointer;
+}
+
+.genre-select:focus {
+    border-color: #9b59ff;
+}
+
+.genre-select option {
+    background: #151522;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .search-form {
+        flex-wrap: wrap;
+    }
+
+    .search-form input {
+        flex-basis: 100%;
+    }
+
+    .genre-select {
+        flex: 1;
+    }
+}
