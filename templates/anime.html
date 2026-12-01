@@ -1,1 +1,47 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime katalogi | ANIMESHNIK</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">ANIMESHNIK<span>.UZB</span></a>
+
+    <nav>
+        <a href="/">Bosh sahifa</a>
+        <a href="/anime">Animelar</a>
+    </nav>
+</header>
+
+<main class="anime-section">
+    <h1>🎬 Anime katalogi</h1>
+    <p class="catalog-description">
+        Sevimli animelaringizni shu yerdan toping.
+    </p>
+
+    <div class="anime-grid">
+        {% for item in animes %}
+        <a href="{{ url_for('anime_detail', anime_id=item.id) }}"
+           class="anime-card anime-link">
+
+            <img
+                src="{{ url_for('static', filename='images/' + item.image) }}"
+                alt="{{ item.title }}"
+            >
+
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.genre }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>© 2026 ANIMESHNIK.UZB</footer>
+
+</body>
+</html>
