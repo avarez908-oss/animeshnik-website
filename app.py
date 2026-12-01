@@ -18,7 +18,7 @@ animes = [
         "title": "Qora Klever",
         "image": "anime-2.jpg",
         "genre": "Fantastika, Jangari",
-                "description": "Sehrsiz tug‘ilgan Astaning sehrgarlar qiroli bo‘lish orzusi.",
+         "description": "Sehrsiz tug‘ilgan Astaning sehrgarlar qiroli bo‘lish orzusi.",
         "status": "Ongoing",
         "rating": 9.2
     },
