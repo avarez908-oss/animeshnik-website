@@ -13,7 +13,6 @@ animes = [
         "status": "Completed",
         "rating": 9.5
     },
-    },
     {
         "id": 2,
         "title": "Qora Klever",
@@ -23,13 +22,12 @@ animes = [
         "status": "Ongoing",
         "rating": 9.2
     },
-    },
     {
         "id": 3,
         "title": "Mukammallik sinfi",
         "image": "anime-3.jpg",
         "genre": "Psixologiya, Drama",
-        "description": "Nufuzli maktabdagi murakkab raqobat va strategiyalar.",
+                "description": "Nufuzli maktabdagi murakkab raqobat va strategiyalar.",
         "status": "Completed",
         "rating": 9.0
     },
