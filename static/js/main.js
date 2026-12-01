@@ -17,15 +17,16 @@ const slides = [
     }
 ];
 
-const hero = document.querySelector("#hero");
-const title = document.querySelector("#hero-title");
-const description = document.querySelector("#hero-description");
+const hero = document.getElementById("hero");
+const title = document.getElementById("hero-title");
+const description = document.getElementById("hero-description");
 const dots = document.querySelectorAll(".hero-dots button");
 
 let currentSlide = 0;
+let timer;
 
 function showSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
+    currentSlide = index;
 
     const slide = slides[currentSlide];
 
@@ -40,34 +41,20 @@ function showSlide(index) {
     });
 }
 
+function startAutoSlide() {
+    clearInterval(timer);
+
+    timer = setInterval(() => {
+        showSlide((currentSlide + 1) % slides.length);
+    }, 6000);
+}
+
 dots.forEach((dot, index) => {
     dot.addEventListener("click", () => {
         showSlide(index);
+        startAutoSlide();
     });
 });
 
 showSlide(0);
-
-setInterval(() => {
-    showSlide(currentSlide + 1);
-}, 6000);
-
-// Anime kartochkalari animatsiyasi
-const cards = document.querySelectorAll(".anime-card");
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = "1";
-            entry.target.style.transform = "translateY(0)";
-            observer.unobserve(entry.target);
-        }
-    });
-});
-
-cards.forEach(card => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(25px)";
-    card.style.transition = "opacity .6s, transform .6s";
-    observer.observe(card);
-});
+startAutoSlide();
