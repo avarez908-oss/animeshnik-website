@@ -108,12 +108,14 @@ def anime():
 
 @app.route("/top-anime")
 def top_anime():
-    top_list = [1, 5, 2, 6, 3, 4]
 
-    top_animes = [
-        next(item for item in animes if item["id"] == anime_id)
-        for anime_id in top_list
-    ]
+@app.route("/top-anime")
+def top_anime():
+    top_animes = sorted(
+        animes,
+        key=lambda item: item["rating"],
+        reverse=True
+    )
 
     return render_template(
         "anime.html",
@@ -122,6 +124,7 @@ def top_anime():
         genres=genres,
         selected_genre=""
     )
+
   
 @app.route("/ongoing")
 def ongoing():
