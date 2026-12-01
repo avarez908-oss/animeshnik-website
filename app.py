@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, request
 
 app = Flask(__name__)
 
@@ -33,7 +33,19 @@ def home():
 
 @app.route("/anime")
 def anime():
-    return render_template("anime.html", animes=animes)
+    query = request.args.get("q", "").strip()
+
+    filtered_animes = [
+        item for item in animes
+        if query.casefold() in item["title"].casefold()
+        or query.casefold() in item["genre"].casefold()
+    ]
+
+    return render_template(
+        "anime.html",
+        animes=filtered_animes,
+        query=query
+    )
 
 @app.route("/anime/<int:anime_id>")
 def anime_detail(anime_id):
