@@ -19,10 +19,24 @@
 </header>
 
 <main class="anime-section">
+
     <h1>🎬 Anime katalogi</h1>
+
     <p class="catalog-description">
         Sevimli animelaringizni shu yerdan toping.
     </p>
+
+    <form action="/anime" method="GET" class="search-form">
+        <input
+            type="search"
+            name="q"
+            placeholder="Anime nomini yozing..."
+            value="{{ query }}"
+        >
+        <button type="submit">Qidirish</button>
+    </form>
+
+    {% if animes %}
 
     <div class="anime-grid">
         {% for item in animes %}
@@ -39,6 +53,17 @@
         </a>
         {% endfor %}
     </div>
+
+    {% else %}
+
+    <div class="no-results">
+        <h2>😕 Anime topilmadi</h2>
+        <p>Boshqa nom bilan qidirib ko‘ring.</p>
+        <a href="/anime">Barcha animelarni ko‘rish</a>
+    </div>
+
+    {% endif %}
+
 </main>
 
 <footer>© 2026 ANIMESHNIK.UZB</footer>
