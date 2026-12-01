@@ -19,8 +19,7 @@ animes = [
         "image": "anime-2.jpg",
         "genre": "Fantastika, Jangari",
         "description": "Sehrsiz tug‘ilgan Astaning sehrgarlar qiroli bo‘lish orzusi.",
-"status",
-"Ongoing",
+"status", "Ongoing",
 "rating": 9.2
     },
     {
