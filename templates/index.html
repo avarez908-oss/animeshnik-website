@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090910">
+    <title>ANIMESHNIK.UZB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">ANIMESHNIK<span>.UZB</span></a>
+
+    <nav>
+        <a href="/">Bosh sahifa</a>
+        <a href="/anime">Animelar</a>
+        <a href="#top">Top anime</a>
+        <a href="#ongoing">Ongoing</a>
+    </nav>
+
+    <button class="search-btn">⌕</button>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">🔥 HAFTALIK TANLOV</span>
+            <h1>ANIMESHNIK<br>OLAMIGA XUSH KELIBSIZ</h1>
+            <p>Sevimli animelaringizni o‘zbek tilida kashf eting.</p>
+            <a href="/anime" class="watch-btn">▶ Tomosha qilish</a>
+        </div>
+    </section>
+
+    <section class="anime-section" id="top">
+        <h2>🔥 Mashhur animelar</h2>
+        <div class="anime-grid">
+            <div class="anime-card">
+                <div class="poster">ANIME 01</div>
+                <h3>Yangi animelar tez orada</h3>
+                <p>O‘zbek tilida</p>
+            </div>
+            <div class="anime-card">
+                <div class="poster">ANIME 02</div>
+                <h3>Anime katalogi</h3>
+                <p>Yangi qismlar</p>
+            </div>
+            <div class="anime-card">
+                <div class="poster">ANIME 03</div>
+                <h3>ANIMESHNIK</h3>
+                <p>Eng yaxshi tanlovlar</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 ANIMESHNIK.UZB
+</footer>
+
+</body>
+</html>
