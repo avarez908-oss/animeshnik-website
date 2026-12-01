@@ -94,6 +94,23 @@ def anime():
         selected_genre=selected_genre
     )
 
+@app.route("/top-anime")
+def top_anime():
+    top_list = [1, 5, 2, 6, 3, 4]
+
+    top_animes = [
+        next(item for item in animes if item["id"] == anime_id)
+        for anime_id in top_list
+    ]
+
+    return render_template(
+        "anime.html",
+        animes=top_animes,
+        query="",
+        genres=genres,
+        selected_genre=""
+    )
+    
 @app.route("/anime/<int:anime_id>")
 def anime_detail(anime_id):
     selected_anime = next(
