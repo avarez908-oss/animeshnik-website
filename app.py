@@ -48,6 +48,16 @@ animes = [
     }
 ]
 
+genres = [
+    "Fantastika",
+    "Jangari",
+    "Sarguzasht",
+    "Psixologiya",
+    "Drama",
+    "Romantika",
+    "Komediya"
+]
+
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -55,17 +65,33 @@ def home():
 @app.route("/anime")
 def anime():
     query = request.args.get("q", "").strip()
+    selected_genre = request.args.get("genre", "").strip()
 
-    filtered_animes = [
-        item for item in animes
-        if query.casefold() in item["title"].casefold()
-        or query.casefold() in item["genre"].casefold()
-    ]
+    filtered_animes = []
+
+    for item in animes:
+        title_match = query.casefold() in item["title"].casefold()
+        genre_match = query.casefold() in item["genre"].casefold()
+
+        anime_genres = [
+            g.strip().casefold()
+            for g in item["genre"].split(",")
+        ]
+
+        selected_genre_match = (
+            not selected_genre
+            or selected_genre.casefold() in anime_genres
+        )
+
+        if (not query or title_match or genre_match) and selected_genre_match:
+            filtered_animes.append(item)
 
     return render_template(
         "anime.html",
         animes=filtered_animes,
-        query=query
+        query=query,
+        genres=genres,
+        selected_genre=selected_genre
     )
 
 @app.route("/anime/<int:anime_id>")
