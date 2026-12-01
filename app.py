@@ -9,7 +9,9 @@ animes = [
         "title": "Fairy Tail",
         "image": "anime-1.jpg",
         "genre": "Fantastika, Sarguzasht",
-        "description": "Sehrgarlar gildiyasi va ularning ajoyib sarguzashtlari."
+        "description": "Sehrgarlar gildiyasi va ularning ajoyib sarguzashtlari.",
+"status": "Completed",
+"rating": 9.5
     },
     {
         "id": 2,
