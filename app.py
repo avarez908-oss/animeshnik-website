@@ -36,7 +36,9 @@ animes = [
         "title": "Besh kelin",
         "image": "anime-4.jpg",
         "genre": "Romantika, Komediya",
-        "description": "Besh opa-singil va ularga dars beruvchi o‘quvchi haqida hikoya."
+        "description": "Besh opa-singil va ularga dars beruvchi o‘quvchi haqida hikoya.",
+"status": "Completed",
+"rating": 8.7
     },
     {
         "id": 5,
