@@ -13,17 +13,38 @@ animes = [
     },
     {
         "id": 2,
-        "title": "Anime 2",
+        "title": "Qora Klever",
         "image": "anime-2.jpg",
-        "genre": "Sarguzasht",
-        "description": "Yangi va qiziqarli anime hikoyasi."
+        "genre": "Fantastika, Jangari",
+        "description": "Sehrsiz tug‘ilgan Astaning sehrgarlar qiroli bo‘lish orzusi."
     },
     {
         "id": 3,
-        "title": "Anime 3",
+        "title": "Mukammallik sinfi",
         "image": "anime-3.jpg",
-        "genre": "Fantastika",
-        "description": "Sirli olamdagi unutilmas sarguzashtlar."
+        "genre": "Psixologiya, Drama",
+        "description": "Nufuzli maktabdagi murakkab raqobat va strategiyalar."
+    },
+    {
+        "id": 4,
+        "title": "Besh kelin",
+        "image": "anime-4.jpg",
+        "genre": "Romantika, Komediya",
+        "description": "Besh opa-singil va ularga dars beruvchi o‘quvchi haqida hikoya."
+    },
+    {
+        "id": 5,
+        "title": "Soyadan ko‘tarilish",
+        "image": "anime-5.jpg",
+        "genre": "Fantastika, Jangari",
+        "description": "Zaif ovchidan kuchli ovchiga aylangan Sung Jin-Woo hikoyasi."
+    },
+    {
+        "id": 6,
+        "title": "Qotil Akame",
+        "image": "anime-6.jpg",
+        "genre": "Jangari, Fantastika",
+        "description": "Imperiyadagi adolatsizlikka qarshi kurashuvchi Night Raid jamoasi."
     }
 ]
 
