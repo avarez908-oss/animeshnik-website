@@ -45,7 +45,9 @@ animes = [
         "title": "Soyadan ko‘tarilish",
         "image": "anime-5.jpg",
         "genre": "Fantastika, Jangari",
-        "description": "Zaif ovchidan kuchli ovchiga aylangan Sung Jin-Woo hikoyasi."
+        "description": "Soyada yashirinib, dunyo ortidagi kuchlarni boshqarishni orzu qilgan Cid Kagenou hikoyasi.",
+"status": "Completed",
+"rating": 9.4
     },
     {
         "id": 6,
