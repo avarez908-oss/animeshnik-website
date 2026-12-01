@@ -54,7 +54,9 @@ animes = [
         "title": "Qotil Akame",
         "image": "anime-6.jpg",
         "genre": "Jangari, Fantastika",
-        "description": "Imperiyadagi adolatsizlikka qarshi kurashuvchi Night Raid jamoasi."
+        "description": "Imperiyadagi adolatsizlikka qarshi kurashuvchi Night Raid jamoasi.",
+"status": "Completed",
+"rating": 8.8
     }
 ]
 
