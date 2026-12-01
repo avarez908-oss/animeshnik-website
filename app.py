@@ -10,15 +10,15 @@ animes = [
         "image": "anime-1.jpg",
         "genre": "Fantastika, Sarguzasht",
         "description": "Sehrgarlar gildiyasi va ularning ajoyib sarguzashtlari.",
-"status": "Completed",
-"rating": 9.5
+        "status": "Completed",
+        "rating": 9.5
     },
     {
         "id": 2,
         "title": "Qora Klever",
         "image": "anime-2.jpg",
         "genre": "Fantastika, Jangari",
-         "description": "Sehrsiz tug‘ilgan Astaning sehrgarlar qiroli bo‘lish orzusi.",
+        "description": "Sehrsiz tug‘ilgan Astaning sehrgarlar qiroli bo‘lish orzusi.",
         "status": "Ongoing",
         "rating": 9.2
     },
@@ -28,8 +28,8 @@ animes = [
         "image": "anime-3.jpg",
         "genre": "Psixologiya, Drama",
         "description": "Nufuzli maktabdagi murakkab raqobat va strategiyalar.",
-"status": "Completed",
-"rating": 9.0
+        "status": "Completed",
+        "rating": 9.0
     },
     {
         "id": 4,
@@ -37,17 +37,17 @@ animes = [
         "image": "anime-4.jpg",
         "genre": "Romantika, Komediya",
         "description": "Besh opa-singil va ularga dars beruvchi o‘quvchi haqida hikoya.",
-"status": "Completed",
-"rating": 8.7
+        "status": "Completed",
+        "rating": 8.7
     },
     {
         "id": 5,
-        "title": "Soyadan ko‘tarilish",
+        "title": "Soyadagi hukmdor",
         "image": "anime-5.jpg",
         "genre": "Fantastika, Jangari",
         "description": "Soyada yashirinib, dunyo ortidagi kuchlarni boshqarishni orzu qilgan Cid Kagenou hikoyasi.",
-"status": "Completed",
-"rating": 9.4
+        "status": "Completed",
+        "rating": 9.4
     },
     {
         "id": 6,
@@ -55,8 +55,8 @@ animes = [
         "image": "anime-6.jpg",
         "genre": "Jangari, Fantastika",
         "description": "Imperiyadagi adolatsizlikka qarshi kurashuvchi Night Raid jamoasi.",
-"status": "Completed",
-"rating": 8.8
+        "status": "Completed",
+        "rating": 8.8
     }
 ]
 
