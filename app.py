@@ -45,7 +45,7 @@ animes = [
         "title": "Soyadagi hukmdor",
         "image": "anime-5.jpg",
         "genre": "Fantastika, Jangari",
-        "description": "Soyada yashirinib, dunyo ortidagi kuchlarni boshqarishni orzu qilgan Cid Kagenou hikoyasi.",
+                "description": "Soyada yashirinib, dunyo ortidagi kuchlarni boshqarishni orzu qilgan Cid Kagenou hikoyasi.",
         "status": "Completed",
         "rating": 9.4
     },
