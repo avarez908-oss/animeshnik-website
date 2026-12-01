@@ -27,7 +27,9 @@ animes = [
         "title": "Mukammallik sinfi",
         "image": "anime-3.jpg",
         "genre": "Psixologiya, Drama",
-        "description": "Nufuzli maktabdagi murakkab raqobat va strategiyalar."
+        "description": "Nufuzli maktabdagi murakkab raqobat va strategiyalar.",
+"status": "Completed",
+"rating": 9.0
     },
     {
         "id": 4,
