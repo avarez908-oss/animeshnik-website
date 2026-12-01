@@ -4,61 +4,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090910">
+    <meta name="theme-color" content="#080810">
     <title>ANIMESHNIK.UZB</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
 <body>
 
 <header class="navbar">
     <a href="/" class="logo">ANIMESHNIK<span>.UZB</span></a>
-
     <nav>
         <a href="/">Bosh sahifa</a>
         <a href="/anime">Animelar</a>
         <a href="#top">Top anime</a>
         <a href="#ongoing">Ongoing</a>
     </nav>
-
     <button class="search-btn">⌕</button>
 </header>
 
 <main>
-    <section class="hero">
+    <section class="hero" id="hero">
         <div class="hero-content">
             <span class="tag">🔥 HAFTALIK TANLOV</span>
-            <h1>ANIMESHNIK<br>OLAMIGA XUSH KELIBSIZ</h1>
-            <p>Sevimli animelaringizni o‘zbek tilida kashf eting.</p>
+            <h1 id="hero-title">ANIMESHNIK</h1>
+            <p id="hero-description">
+                Sevimli animelaringizni o‘zbek tilida kashf eting.
+            </p>
             <a href="/anime" class="watch-btn">▶ Tomosha qilish</a>
+            <div class="hero-dots">
+                <button class="active" data-slide="0"></button>
+                <button data-slide="1"></button>
+                <button data-slide="2"></button>
+            </div>
         </div>
     </section>
 
     <section class="anime-section" id="top">
         <h2>🔥 Mashhur animelar</h2>
         <div class="anime-grid">
-            <div class="anime-card">
-                <div class="poster">ANIME 01</div>
-                <h3>Yangi animelar tez orada</h3>
+            <article class="anime-card">
+                <img src="{{ url_for('static', filename='images/anime-1.jpg') }}" alt="Anime 1">
+                <h3>Anime 1</h3>
                 <p>O‘zbek tilida</p>
-            </div>
-            <div class="anime-card">
-                <div class="poster">ANIME 02</div>
-                <h3>Anime katalogi</h3>
-                <p>Yangi qismlar</p>
-            </div>
-            <div class="anime-card">
-                <div class="poster">ANIME 03</div>
-                <h3>ANIMESHNIK</h3>
-                <p>Eng yaxshi tanlovlar</p>
-            </div>
+            </article>
+
+            <article class="anime-card">
+                <img src="{{ url_for('static', filename='images/anime-2.jpg') }}" alt="Anime 2">
+                <h3>Anime 2</h3>
+                <p>O‘zbek tilida</p>
+            </article>
+
+            <article class="anime-card">
+                <img src="{{ url_for('static', filename='images/anime-3.jpg') }}" alt="Anime 3">
+                <h3>Anime 3</h3>
+                <p>O‘zbek tilida</p>
+            </article>
         </div>
     </section>
 </main>
 
-<footer>
-    © 2026 ANIMESHNIK.UZB
-</footer>
+<footer>© 2026 ANIMESHNIK.UZB</footer>
 
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
