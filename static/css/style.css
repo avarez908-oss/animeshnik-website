@@ -345,3 +345,18 @@ footer {
         padding: 12px;
     }
 }
+.search-form {
+    position: relative;
+    z-index: 10;
+}
+
+.search-form input,
+.search-form button {
+    position: relative;
+    z-index: 11;
+    pointer-events: auto;
+}
+
+.search-form button {
+    cursor: pointer;
+}
