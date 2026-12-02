@@ -624,3 +624,33 @@ footer {
 .video-placeholder p {
     color: #aaa;
 }
+.episode-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.episode-navigation a {
+    background: #e50914;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.episode-navigation a:hover {
+    background: #b00610;
+}
+
+@media (max-width: 600px) {
+    .watch-page h1 {
+        font-size: 23px;
+    }
+
+    .episode-navigation a {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
