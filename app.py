@@ -191,7 +191,7 @@ def watch_episode(anime_id, season_number, episode_number):
     if selected_season is None:
         abort(404)
 
-        if episode_number < 1 or episode_number > selected_season["episodes"]:
+    if episode_number < 1 or episode_number > selected_season["episodes"]:
         abort(404)
 
     video_url = selected_season.get("videos", {}).get(episode_number, "")
