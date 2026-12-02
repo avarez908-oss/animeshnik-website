@@ -25,9 +25,11 @@
         <h1>{{ anime.title }}</h1>
         <h2>{{ season }}-fasl — {{ episode }}-qism</h2>
 
-        <div class="video-placeholder">
-            <span>▶</span>
-            <p>Video pleer tez orada</p>
+        <div class="video-player">
+    <video controls preload="metadata" poster="">
+        <source src="{{ anime.get('video_url', '') }}" type="video/mp4">
+        Brauzeringiz video pleerni qo‘llab-quvvatlamaydi.
+    </video>
         </div>
 
         <div class="episode-navigation">
