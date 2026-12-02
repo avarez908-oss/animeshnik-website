@@ -206,15 +206,16 @@ def watch_episode(anime_id, season_number, episode_number):
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
-        password = request.form.get("password", "")
-        print("Kiritilgan parol uzunligi:", len(password))
-print("Render paroli uzunligi:", len(admin_password))
-        admin_password = os.environ.get("ADMIN_PASSWORD")
-        print("ADMIN_PASSWORD mavjud:", bool(admin_password))
+    password = request.form.get("password", "")
+    admin_password = os.environ.get("ADMIN_PASSWORD")
 
-        if admin_password and password == admin_password:
-            session["admin"] = True
-            return redirect(url_for("admin_panel"))
+    print("ADMIN_PASSWORD mavjud:", bool(admin_password))
+    print("Kiritilgan parol uzunligi:", len(password))
+    print("Render paroli uzunligi:", len(admin_password or ""))
+
+    if admin_password and password == admin_password:
+        session["admin"] = True
+        return redirect(url_for("admin_panel"))
 
         return render_template(
             "admin_login.html",
