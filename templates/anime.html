@@ -64,8 +64,17 @@
                 alt="{{ item.title }}"
             >
 
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.genre }}</p>
+            <<h3>{{ item.title }}</h3>
+
+<p>{{ item.genre }}</p>
+
+<p class="anime-rating">
+    ⭐ {{ item.rating }}/10
+</p>
+
+<span class="anime-status {{ item.status|lower }}">
+    {{ item.status }}
+</span>
         </a>
         {% endfor %}
     </div>
