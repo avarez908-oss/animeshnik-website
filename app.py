@@ -11,7 +11,7 @@ animes = [
         "genre": "Fantastika, Sarguzasht",
                 "description": "Sehrgarlar gildiyasi va ularning ajoyib sarguzashtlari.",
         "status": "Completed",
-        "rating": 9.5
+        "rating": 9.5,
         "seasons": [
             {
                 "season": 1,
