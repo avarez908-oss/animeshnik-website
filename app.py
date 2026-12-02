@@ -89,8 +89,7 @@ genres = [
 
 @app.route("/")
 def home():
-    return render_template("index.html")
-
+    return render_template("index.html", animes=animes)
 @app.route("/anime")
 def anime():
     query = request.args.get("q", "").strip()
