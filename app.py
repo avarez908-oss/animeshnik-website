@@ -12,6 +12,12 @@ animes = [
                 "description": "Sehrgarlar gildiyasi va ularning ajoyib sarguzashtlari.",
         "status": "Completed",
         "rating": 9.5
+        "seasons": [
+            {
+                "season": 1,
+                "episodes": 48
+            }
+        ]
     },
     {
         "id": 2,
