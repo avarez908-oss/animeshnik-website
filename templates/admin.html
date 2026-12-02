@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | ANIMESHNIK</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">ANIMESHNIK<span>.UZB</span></a>
+    <nav>
+        <a href="/">Sayt</a>
+        <a href="/admin/logout">Chiqish</a>
+    </nav>
+</header>
+
+<main class="admin-dashboard">
+    <h1>Admin panel</h1>
+    <p>ANIMESHNIK boshqaruv markazi</p>
+
+    <div class="admin-stats">
+        <div class="admin-card">
+            <h2>{{ animes|length }}</h2>
+            <p>Jami animelar</p>
+        </div>
+    </div>
+
+    <h2>Anime katalogi</h2>
+
+    <div class="admin-anime-list">
+        {% for anime in animes %}
+        <div class="admin-anime-item">
+            <span>{{ anime.title }}</span>
+            <span>⭐ {{ anime.rating }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button type="button" disabled>+ Yangi anime qo‘shish (tez orada)</button>
+</main>
+
+</body>
+</html>
