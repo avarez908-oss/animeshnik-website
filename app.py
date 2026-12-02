@@ -239,7 +239,7 @@ def add_anime():
     if not session.get("admin"):
         return redirect(url_for("admin_login"))
 
-    if request.method == "POST"
+    if request.method == "POST":
         :image_file = request.files.get("image")
 
 if not image_file or not image_file.filename:
