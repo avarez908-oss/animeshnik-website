@@ -188,11 +188,14 @@ def watch_episode(anime_id, season_number, episode_number):
     if episode_number < 1 or episode_number > selected_season["episodes"]:
         abort(404)
 
+        video_url = selected_season.get("videos", {}).get(episode_number, "")
+
     return render_template(
         "watch.html",
         anime=selected_anime,
         season=season_number,
-        episode=episode_number
+        episode=episode_number,
+        video_url=video_url
     )
 if __name__ == "__main__":
     app.run(debug=True)
