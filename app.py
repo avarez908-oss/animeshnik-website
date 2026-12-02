@@ -257,7 +257,7 @@ image_file.save(image_path)
         new_anime = {
             "id": max((anime["id"] for anime in animes), default=0) + 1,
             "title": request.form.get("title", "").strip(),
-            "image": request.form.get("image", "").strip(),
+            "image": filename,
             "genre": request.form.get("genre", "").strip(),
             "description": request.form.get("description", "").strip(),
             "status": request.form.get("status", "Ongoing"),
