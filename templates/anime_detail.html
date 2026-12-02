@@ -52,6 +52,18 @@
             <button class="watch-btn" disabled>
                 ▶ Qismlar tez orada
             </button>
+            {% if anime.seasons %}
+<div class="episodes-section">
+    <h2>🎬 Fasllar va qismlar</h2>
+
+    {% for season in anime.seasons %}
+    <div class="season-card">
+        <h3>{{ season.season }}-fasl</h3>
+        <p>{{ season.episodes }} ta qism</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
         </div>
     </div>
 </main>
