@@ -34,12 +34,20 @@
             <h1>{{ anime.title }}</h1>
 
             <p class="detail-genre">
-                Janr: {{ anime.genre }}
-            </p>
+    Janr: {{ anime.genre }}
+</p>
 
-            <p class="detail-description">
-                {{ anime.description }}
-            </p>
+<p class="anime-rating">
+    ⭐ {{ anime.rating }}/10
+</p>
+
+<span class="anime-status {{ anime.status|lower }}">
+    {{ anime.status }}
+</span>
+
+<p class="detail-description">
+    {{ anime.description }}
+</p>
 
             <button class="watch-btn" disabled>
                 ▶ Qismlar tez orada
