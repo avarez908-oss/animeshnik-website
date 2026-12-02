@@ -229,6 +229,36 @@ def admin_panel():
     return render_template("admin.html", animes=animes)
 
 
+@app.route("/admin/add-anime",
+methods=["GET", "POST"])
+def add_anime():
+    if not session.get("admin"):
+        return redirect(url_for("admin_login"))
+
+    if request.method == "POST":
+        new_anime = {
+            "id": max((anime["id"] for anime in animes), default=0) + 1,
+            "title": request.form.get("title", "").strip(),
+            "image": request.form.get("image", "").strip(),
+            "genre": request.form.get("genre", "").strip(),
+            "description": request.form.get("description", "").strip(),
+            "status": request.form.get("status", "Ongoing"),
+            "rating": float(request.form.get("rating", 8.0))
+        }
+
+        if not all([
+            new_anime["title"],
+            new_anime["image"],
+            new_anime["genre"],
+            new_anime["description"]
+        ]):
+            return "Barcha maydonlarni to‘ldiring!", 400
+
+        animes.append(new_anime)
+        return redirect(url_for("admin_panel"))
+
+    return render_template("add_anime.html")
+    
 @app.route("/admin/logout")
 def admin_logout():
     session.pop("admin", None)
