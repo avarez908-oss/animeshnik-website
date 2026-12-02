@@ -531,3 +531,36 @@ footer {
         font-size: 28px;
     }
 }
+/* Fasllar va qismlar */
+.episodes-section {
+    margin-top: 40px;
+}
+
+.episodes-section h2 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.season-card {
+    background: rgba(25, 20, 40, 0.8);
+    border: 1px solid rgba(160, 100, 255, 0.25);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.season-card:hover {
+    border-color: #a66cff;
+    transform: translateY(-3px);
+}
+
+.season-card h3 {
+    color: #b58cff;
+    margin-bottom: 8px;
+}
+
+.season-card p {
+    color: #c5c5d5;
+    margin: 0;
+}
