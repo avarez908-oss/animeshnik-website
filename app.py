@@ -258,7 +258,22 @@ def add_anime():
         return redirect(url_for("admin_panel"))
 
     return render_template("add_anime.html")
-    
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    if request.method == "POST":
+        password = request.form.get("password", "")
+        admin_password = os.environ.get("ADMIN_PASSWORD")
+
+        if admin_password and password == admin_password:
+            session["admin"] = True
+            return redirect(url_for("admin_panel"))
+
+        return render_template(
+            "admin_login.html",
+            error="Parol noto‘g‘ri!"
+        )
+
+    return render_template("admin_login.html")    
 @app.route("/admin/logout")
 def admin_logout():
     session.pop("admin", None)
