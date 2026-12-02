@@ -22,12 +22,18 @@ animes = [
             3: "",
         }
     }
-        ]: [
+                "seasons": [
             {
                 "season": 1,
-                "episodes": 48
+                "episodes": 48,
+                "videos": {
+                    1: "",
+                    2: "",
+                    3: ""
+                }
             }
         ]
+    },
     },
     {
         "id": 2,
