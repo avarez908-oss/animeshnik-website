@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | ANIMESHNIK</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="admin-login">
+    <h1>ANIMESHNIK</h1>
+    <h2>Admin panelga kirish</h2>
+
+    {% if error %}
+    <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <input
+            type="password"
+            name="password"
+            placeholder="Admin parolini kiriting"
+            required
+        >
+
+        <button type="submit">Kirish</button>
+    </form>
+
+    <a href="/">Bosh sahifaga qaytish</a>
+</div>
+
+</body>
+</html>
