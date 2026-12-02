@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ anime.title }} — {{ episode }}-qism | ANIMESHNIK</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">ANIMESHNIK<span>.UZB</span></a>
+    <nav>
+        <a href="/">Bosh sahifa</a>
+        <a href="/anime">Animelar</a>
+    </nav>
+</header>
+
+<main class="anime-detail">
+    <a href="{{ url_for('anime_detail', anime_id=anime.id) }}" class="back-link">
+        ← Anime sahifasiga qaytish
+    </a>
+
+    <section class="watch-page">
+        <h1>{{ anime.title }}</h1>
+        <h2>{{ season }}-fasl — {{ episode }}-qism</h2>
+
+        <div class="video-placeholder">
+            <span>▶</span>
+            <p>Video pleer tez orada</p>
+        </div>
+
+        <div class="episode-navigation">
+            {% if episode > 1 %}
+            <a href="{{ url_for('watch_episode', anime_id=anime.id, season_number=season, episode_number=episode-1) }}">
+                ← Oldingi qism
+            </a>
+            {% endif %}
+
+            {% if episode < anime.seasons[0].episodes %}
+            <a href="{{ url_for('watch_episode', anime_id=anime.id, season_number=season, episode_number=episode+1) }}">
+                Keyingi qism →
+            </a>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 ANIMESHNIK.UZB</footer>
+
+</body>
+</html>
