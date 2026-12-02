@@ -207,6 +207,8 @@ def watch_episode(anime_id, season_number, episode_number):
 def admin_login():
     if request.method == "POST":
         password = request.form.get("password", "")
+        print("Kiritilgan parol uzunligi:", len(password))
+print("Render paroli uzunligi:", len(admin_password))
         admin_password = os.environ.get("ADMIN_PASSWORD")
         print("ADMIN_PASSWORD mavjud:", bool(admin_password))
 
