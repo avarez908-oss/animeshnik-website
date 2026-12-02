@@ -208,6 +208,7 @@ def admin_login():
     if request.method == "POST":
         password = request.form.get("password", "")
         admin_password = os.environ.get("ADMIN_PASSWORD")
+        print("ADMIN_PASSWORD mavjud:", bool(admin_password))
 
         if admin_password and password == admin_password:
             session["admin"] = True
