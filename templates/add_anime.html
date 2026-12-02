@@ -1,1 +1,52 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangi anime | ANIMESHNIK</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">ANIMESHNIK<span>.UZB</span></a>
+    <nav>
+        <a href="/admin">Admin panel</a>
+        <a href="/admin/logout">Chiqish</a>
+    </nav>
+</header>
+
+<main class="admin-dashboard">
+    <h1>Yangi anime qo‘shish</h1>
+
+    <form method="POST" action="/admin/add-anime">
+
+        <label>Anime nomi</label>
+        <input type="text" name="title" required>
+
+        <label>Rasm fayli nomi</label>
+        <input type="text" name="image" placeholder="anime-7.jpg" required>
+
+        <label>Janr</label>
+        <input type="text" name="genre" required>
+
+        <label>Tavsif</label>
+        <textarea name="description" required></textarea>
+
+        <label>Reyting</label>
+        <input type="number" name="rating" min="0" max="10" step="0.1" value="8.0" required>
+
+        <label>Holati</label>
+        <select name="status">
+            <option value="Ongoing">Ongoing</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <button type="submit">Anime qo‘shish</button>
+    </form>
+</main>
+
+</body>
+</html>
+
