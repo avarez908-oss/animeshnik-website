@@ -254,6 +254,7 @@ def add_anime():
             app.root_path, "static", "images", filename
         )
         image_file.save(image_path)
+        episode_count = int(request.form.get("episodes", 12))
 
         new_anime = {
             "id": max((anime["id"] for anime in animes), default=0) + 1,
