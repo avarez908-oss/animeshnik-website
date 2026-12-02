@@ -108,9 +108,6 @@ def anime():
 
 @app.route("/top-anime")
 def top_anime():
-
-@app.route("/top-anime")
-def top_anime():
     top_animes = sorted(
         animes,
         key=lambda item: item["rating"],
