@@ -10,8 +10,6 @@ app.secret_key = os.environ.get(
 )
 
 animes = [
-
-animes = [
     {
         "id": 1,
         "title": "Fairy Tail",
