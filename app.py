@@ -239,7 +239,21 @@ def add_anime():
     if not session.get("admin"):
         return redirect(url_for("admin_login"))
 
-    if request.method == "POST":
+    if request.method == "POST"
+        :image_file = request.files.get("image")
+
+if not image_file or not image_file.filename:
+    return "Anime rasmini tanlang!", 400
+
+filename = secure_filename(image_file.filename)
+
+if not filename.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+    return "Faqat JPG, PNG yoki WEBP rasm yuklang!", 400
+
+image_path = os.path.join(
+    app.root_path, "static", "images", filename
+)
+image_file.save(image_path)
         new_anime = {
             "id": max((anime["id"] for anime in animes), default=0) + 1,
             "title": request.form.get("title", "").strip(),
