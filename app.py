@@ -203,7 +203,7 @@ def watch_episode(anime_id, season_number, episode_number):
         episode=episode_number,
         video_url=video_url
     )
-    @app.route("/admin/login", methods=["GET", "POST"])
+@app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
         password = request.form.get("password", "")
