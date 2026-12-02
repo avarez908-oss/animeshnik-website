@@ -205,6 +205,36 @@ def watch_episode(anime_id, season_number, episode_number):
         episode=episode_number,
         video_url=video_url
     )
+    @app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    if request.method == "POST":
+        password = request.form.get("password", "")
+        admin_password = os.environ.get("ADMIN_PASSWORD")
+
+        if admin_password and password == admin_password:
+            session["admin"] = True
+            return redirect(url_for("admin_panel"))
+
+        return render_template(
+            "admin_login.html",
+            error="Parol noto‘g‘ri!"
+        )
+
+    return render_template("admin_login.html")
+
+
+@app.route("/admin")
+def admin_panel():
+    if not session.get("admin"):
+        return redirect(url_for("admin_login"))
+
+    return render_template("admin.html", animes=animes)
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("admin", None)
+    return redirect(url_for("admin_login"))
 if __name__ == "__main__":
     app.run(debug=True)
     
