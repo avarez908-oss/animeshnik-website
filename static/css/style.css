@@ -1,4 +1,27 @@
+.episodes-section summary {
+    color: #b58cff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 10px;
+}
 
+.episode-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.episode-button {
+    background: #211a35;
+    color: #ccc;
+    border: 1px solid #60428a;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
 * {
     margin: 0;
     padding: 0;
