@@ -159,7 +159,36 @@ def anime_detail(anime_id):
         "anime_detail.html",
         anime=selected_anime
     )
+@app.route("/anime/<int:anime_id>/season/<int:season_number>/episode/<int:episode_number>")
+def watch_episode(anime_id, season_number, episode_number):
+    selected_anime = next(
+        (item for item in animes if item["id"] == anime_id),
+        None
+    )
 
+    if selected_anime is None:
+        abort(404)
+
+    selected_season = next(
+        (
+            season for season in selected_anime.get("seasons", [])
+            if season["season"] == season_number
+        ),
+        None
+    )
+
+    if selected_season is None:
+        abort(404)
+
+    if episode_number < 1 or episode_number > selected_season["episodes"]:
+        abort(404)
+
+    return render_template(
+        "watch.html",
+        anime=selected_anime,
+        season=season_number,
+        episode=episode_number
+    )
 if __name__ == "__main__":
     app.run(debug=True)
     
