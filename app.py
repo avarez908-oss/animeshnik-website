@@ -13,6 +13,16 @@ animes = [
         "status": "Completed",
         "rating": 9.5,
         "seasons": [
+    {
+        "season": 1,
+        "episodes": 48,
+        "videos": {
+            1: "",
+            2: "",
+            3: "",
+        }
+    }
+        ]: [
             {
                 "season": 1,
                 "episodes": 48
