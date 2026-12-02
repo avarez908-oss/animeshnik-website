@@ -587,3 +587,40 @@ footer {
     color: #c5c5d5;
     margin: 0;
 }
+/* TOMOSHA SAHIFASI */
+.watch-page {
+    margin-top: 25px;
+}
+
+.watch-page h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.watch-page h2 {
+    color: #aaa;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.video-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #080808;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.video-placeholder span {
+    font-size: 55px;
+    color: #e50914;
+}
+
+.video-placeholder p {
+    color: #aaa;
+}
