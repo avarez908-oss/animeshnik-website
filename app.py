@@ -351,7 +351,27 @@ def add_anime():
         ]):
             return "Barcha maydonlarni to‘ldiring!", 400
 
-        animes.append(new_anime)
+        conn = get_db()
+
+conn.execute("""
+    INSERT INTO animes
+    (id, title, image, genre, description, status, rating, seasons)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+""", (
+    new_anime["id"],
+    new_anime["title"],
+    new_anime["image"],
+    new_anime["genre"],
+    new_anime["description"],
+    new_anime["status"],
+    new_anime["rating"],
+    json.dumps(new_anime["seasons"])
+))
+
+conn.commit()
+conn.close()
+
+animes[:] = load_animes()
         return redirect(url_for("admin_panel"))
 
     return render_template("add_anime.html")
