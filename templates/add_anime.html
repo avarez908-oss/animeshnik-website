@@ -21,6 +21,14 @@
     <h1>Yangi anime qo‘shish</h1>
 
     <form method="POST" action="/admin/add-anime" enctype="multipart/form-data">
+        <label>Qismlar soni</label>
+<input
+    type="number"
+    name="episodes"
+    min="1"
+    value="12"
+    required
+>
 
         <label>Anime nomi</label>
         <input type="text" name="title" required>
