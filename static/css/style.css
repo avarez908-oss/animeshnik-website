@@ -659,3 +659,17 @@ a.episode-button {
     text-align: center;
     text-decoration: none;
 }
+.video-player {
+    width: 100%;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.video-player video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
