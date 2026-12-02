@@ -115,7 +115,48 @@ genres = [
     "Romantika",
     "Komediya"
 ]
+def load_animes():
+    conn = get_db()
 
+    rows = conn.execute(
+        "SELECT * FROM animes ORDER BY id"
+    ).fetchall()
+
+    if not rows:
+        for anime in animes:
+            conn.execute("""
+                INSERT INTO animes
+                (id, title, image, genre, description, status, rating, seasons)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                anime["id"],
+                anime["title"],
+                anime["image"],
+                anime["genre"],
+                anime["description"],
+                anime["status"],
+                anime["rating"],
+                json.dumps(anime.get("seasons", {}))
+            ))
+
+        conn.commit()
+
+        rows = conn.execute(
+            "SELECT * FROM animes ORDER BY id"
+        ).fetchall()
+
+    result = []
+
+    for row in rows:
+        anime = dict(row)
+        anime["seasons"] = json.loads(anime["seasons"] or "[]")
+        result.append(anime)
+
+    conn.close()
+    return result
+
+
+animes = load_animes()
 @app.route("/")
 def home():
     return render_template("index.html", animes=animes)
