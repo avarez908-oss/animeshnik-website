@@ -235,6 +235,7 @@ def admin_panel():
 
 @app.route("/admin/add-anime",
 methods=["GET", "POST"])
+
 def add_anime():
     if not session.get("admin"):
         return redirect(url_for("admin_login"))
@@ -242,18 +243,19 @@ def add_anime():
     if request.method == "POST":
         image_file = request.files.get("image")
 
-if not image_file or not image_file.filename:
-    return "Anime rasmini tanlang!", 400
+        if not image_file or not image_file.filename:
+            return "Anime rasmini tanlang!", 400
 
-filename = secure_filename(image_file.filename)
+        filename = secure_filename(image_file.filename)
 
-if not filename.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-    return "Faqat JPG, PNG yoki WEBP rasm yuklang!", 400
+        if not filename.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+            return "Faqat JPG, PNG yoki WEBP rasm yuklang!", 400
 
-image_path = os.path.join(
-    app.root_path, "static", "images", filename
-)
-image_file.save(image_path)
+        image_path = os.path.join(
+            app.root_path, "static", "images", filename
+        )
+        image_file.save(image_path)
+
         new_anime = {
             "id": max((anime["id"] for anime in animes), default=0) + 1,
             "title": request.form.get("title", "").strip(),
@@ -276,6 +278,7 @@ image_file.save(image_path)
         return redirect(url_for("admin_panel"))
 
     return render_template("add_anime.html")
+
     
 @app.route("/admin/logout")
 def admin_logout():
