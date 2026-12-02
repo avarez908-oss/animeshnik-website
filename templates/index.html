@@ -53,57 +53,34 @@
         <h2>🔥 Mashhur animelar</h2>
 
         
+
 <div class="anime-grid">
 
-    <a href="/anime/1" class="anime-card anime-link">
-    <img src="{{ url_for('static', filename='images/anime-1.jpg') }}" alt="Fairy Tail">
-    <h3>Fairy Tail</h3>
-    <p>Fantastika, Sarguzasht</p>
-    <p class="anime-rating">⭐ 9.5/10</p>
-    <span class="anime-status completed">Completed</span>
+    {% for anime in animes %}
+    <a href="/anime/{{ anime.id }}" class="anime-card anime-link">
+
+        <img
+            src="{{ url_for('static', filename='images/' ~ anime.image) }}"
+            alt="{{ anime.title }}"
+        >
+
+        <h3>{{ anime.title }}</h3>
+
+        <p>{{ anime.genre }}</p>
+
+        <p class="anime-rating">
+            ⭐ {{ anime.rating }}/10
+        </p>
+
+        <span class="anime-status {{ anime.status|lower }}">
+            {{ anime.status }}
+        </span>
+
     </a>
-
-    <a href="/anime/2" class="anime-card anime-link">
-        <img src="{{ url_for('static', filename='images/anime-2.jpg') }}" alt="Qora Klever">
-        <h3>Qora Klever</h3>
-        <p>Fantastika, Jangari</p>
-        <p class="anime-rating">⭐ 9.2/10</p>
-        <span class="anime-status ongoing">Ongoing</span>    
-        </a>
-
-    <a href="/anime/3" class="anime-card anime-link">
-        <img src="{{ url_for('static', filename='images/anime-3.jpg') }}" alt="Mukammallik sinfi">
-        <h3>Mukammallik sinfi</h3>
-        <p>Psixologiya, Drama</p>
-        <p class="anime-rating">⭐ 9.0/10</p>
-        <span class="anime-status completed">Completed</span>
-        </a>
-
-    <a href="/anime/4" class="anime-card anime-link">
-        <img src="{{ url_for('static', filename='images/anime-4.jpg') }}" alt="Besh kelin">
-        <h3>Besh kelin</h3>
-        <p>Romantika, Komediya</p>
-        <p class="anime-rating">⭐ 8.7/10</p>
-        <span class="anime-status completed">Completed</span>
-        </a>
-
-    <a href="/anime/5" class="anime-card anime-link">
-        <img src="{{ url_for('static', filename='images/anime-5.jpg') }}" alt="Soyadan ko‘tarilish">
-        <h3>Soyadan ko‘tarilish</h3>
-        <p>Fantastika, Jangari</p>
-        <p class="anime-rating">⭐ 9.4/10</p>
-        <span class="anime-status completed">Completed</span>
-        </a>
-
-    <a href="/anime/6" class="anime-card anime-link">
-        <img src="{{ url_for('static', filename='images/anime-6.jpg') }}" alt="Qotil Akame">
-        <h3>Qotil Akame</h3>
-        <p>Jangari, Fantastika</p>
-        <p class="anime-rating">⭐ 8.8/10</p>
-        <span class="anime-status completed">Completed</span>
-        </a>
+    {% endfor %}
 
 </div>
+
 
     </section>
 </main>
