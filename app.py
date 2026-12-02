@@ -263,7 +263,14 @@ def add_anime():
             "genre": request.form.get("genre", "").strip(),
             "description": request.form.get("description", "").strip(),
             "status": request.form.get("status", "Ongoing"),
-            "rating": float(request.form.get("rating", 8.0))
+            "rating": float(request.form.get("rating", 8.0)),
+"seasons": [
+    {
+        "season": 1,
+        "episodes": episode_count,
+        "videos": {}
+    }
+]
         }
 
         if not all([
