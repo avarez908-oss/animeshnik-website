@@ -654,3 +654,8 @@ footer {
         font-size: 13px;
     }
 }
+a.episode-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
