@@ -4,6 +4,33 @@ import os
 import sqlite3
 from werkzeug.utils import secure_filename
 app = Flask(__name__)
+def get_db():
+    conn = sqlite3.connect("animeshnik.db")
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db():
+    conn = get_db()
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS animes (
+            id INTEGER PRIMARY KEY,
+            title TEXT NOT NULL,
+            image TEXT NOT NULL,
+            genre TEXT,
+            description TEXT,
+            status TEXT,
+            rating REAL,
+            seasons TEXT
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+init_db()
 
 app.secret_key = os.environ.get(
     "SECRET_KEY",
