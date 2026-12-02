@@ -382,6 +382,29 @@ def add_anime():
 def admin_logout():
     session.pop("admin", None)
     return redirect(url_for("admin_login"))
+@app.route("/sitemap.xml")
+def sitemap():
+    base_url = "https://animeshnik-website-1.onrender.com"
+
+    urls = [
+        f"{base_url}/",
+        f"{base_url}/top-anime"
+    ]
+
+    for anime in animes:
+        urls.append(f"{base_url}/anime/{anime['id']}")
+
+    xml = '<?xml version="1.0" encoding="UTF-8"?>'
+    xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+
+    for url in urls:
+        xml += f"<url><loc>{url}</loc></url>"
+
+    xml += "</urlset>"
+
+    return xml, 200, {
+        "Content-Type": "application/xml; charset=utf-8"
+    }
 if __name__ == "__main__":
     app.run(debug=True)
     
