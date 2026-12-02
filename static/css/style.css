@@ -441,3 +441,31 @@ footer {
         flex: 1;
     }
 }
+/* Anime reytingi */
+.anime-rating {
+    color: #ffd166;
+    font-weight: 700;
+    margin: 8px 0 4px;
+}
+
+/* Anime status belgisi */
+.anime-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* Davom etayotgan anime */
+.anime-status.ongoing {
+    background: rgba(0, 200, 120, 0.15);
+    color: #00d68f;
+}
+
+/* Tugallangan anime */
+.anime-status.completed {
+    background: rgba(150, 150, 150, 0.15);
+    color: #bbb;
+}
