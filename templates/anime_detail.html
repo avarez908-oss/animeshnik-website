@@ -55,7 +55,19 @@
     <h2>🎬 Fasllar va qismlar</h2>
 
     {% for season in anime.seasons %}
-    <div class="season-card">
+    <details class="season-card">
+    <summary>
+        {{ season.season }}-fasl — {{ season.episodes }} ta qism
+    </summary>
+
+    <div class="episode-list">
+        {% for episode in range(1, season.episodes + 1) %}
+        <button class="episode-button" disabled>
+            {{ episode }}-qism
+        </button>
+        {% endfor %}
+    </div>
+    </details>
         <h3>{{ season.season }}-fasl</h3>
         <p>{{ season.episodes }} ta qism</p>
     </div>
