@@ -324,6 +324,7 @@ def add_anime():
             app.root_path, "static", "images", filename
         )
         image_file.save(image_path)
+
         episode_count = int(request.form.get("episodes", 12))
 
         new_anime = {
@@ -334,13 +335,13 @@ def add_anime():
             "description": request.form.get("description", "").strip(),
             "status": request.form.get("status", "Ongoing"),
             "rating": float(request.form.get("rating", 8.0)),
-"seasons": [
-    {
-        "season": 1,
-        "episodes": episode_count,
-        "videos": {}
-    }
-]
+            "seasons": [
+                {
+                    "season": 1,
+                    "episodes": episode_count,
+                    "videos": {}
+                }
+            ]
         }
 
         if not all([
@@ -353,29 +354,29 @@ def add_anime():
 
         conn = get_db()
 
-conn.execute("""
-    INSERT INTO animes
-    (id, title, image, genre, description, status, rating, seasons)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-""", (
-    new_anime["id"],
-    new_anime["title"],
-    new_anime["image"],
-    new_anime["genre"],
-    new_anime["description"],
-    new_anime["status"],
-    new_anime["rating"],
-    json.dumps(new_anime["seasons"])
-))
+        conn.execute("""
+            INSERT INTO animes
+            (id, title, image, genre, description, status, rating, seasons)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            new_anime["id"],
+            new_anime["title"],
+            new_anime["image"],
+            new_anime["genre"],
+            new_anime["description"],
+            new_anime["status"],
+            new_anime["rating"],
+            json.dumps(new_anime["seasons"])
+        ))
 
-conn.commit()
-conn.close()
+        conn.commit()
+        conn.close()
 
-animes[:] = load_animes()
+        animes[:] = load_animes()
+
         return redirect(url_for("admin_panel"))
 
     return render_template("add_anime.html")
-
     
 @app.route("/admin/logout")
 def admin_logout():
