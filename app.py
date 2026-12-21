@@ -18,6 +18,7 @@ def get_db():
 def init_db():
     conn = get_db()
     conn.execute('''
+
         CREATE TABLE IF NOT EXISTS animes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
@@ -26,7 +27,8 @@ def init_db():
             description TEXT,
             status TEXT,
             rating REAL,
-            seasons TEXT
+            seasons TEXT,
+            videos TEXT
         )
     ''')
     conn.commit()
@@ -44,6 +46,7 @@ def index():
 @app.route('/watch/<int:anime_id>')
 def watch_episode(anime_id):
     conn = get_db()
+
     anime = conn.execute('SELECT * FROM animes WHERE id = ?', (anime_id,)).fetchone()
     
     videos = {}
@@ -61,7 +64,7 @@ def watch_episode(anime_id):
                 response = requests.get(url)
                 
                 if response.status_code == 200:
-                    video_url = "https://www.example.com/mock_telegram_video.mp4" 
+                    video_url = "https://www.example.com/mock_telegram_video.mp4"
                     
                     if video_url:
                         videos['1'] = video_url
@@ -75,6 +78,62 @@ def watch_episode(anime_id):
     
     conn.close()
     abort(404)
+
+@app.route('/webhook', methods=['POST'])
+def webhook():
+    data = request.get_json()
+    if data and 'channel_post' in data:
+        post = data['channel_post']
+        caption = post.get('caption', '')
+        
+        # Anime nomini olish (izohning birinchi qatori)
+        title = caption.split('\n')[0] if caption else "Noma'lum"
+        
+        conn = get_db()
+        anime = conn.execute('SELECT * FROM animes WHERE title = ?', (title,)).fetchone()
+        
+        # Rasmni olish (agar bo'lsa)
+        poster_url = ''
+        if 'photo' in post and post['photo']:
+            # Eng katta o'lchamdagi rasmni tanlash
+            file_id = post['photo'][-1]['file_id']
+            # Rasmni yuklab olish yoki manzilini saqlash mantig'i
+            poster_url = f"https://api.telegram.org/bot{BOT_TOKEN}/getFile?file_id={file_id}"
+
+        # Videoni olish (agar bo'lsa)
+        if 'video' in post:
+            video_id = post['video']['file_id']
+            video_url = f"https://api.telegram.org/bot{BOT_TOKEN}/getFile?file_id={video_id}"
+            
+            if anime:
+                videos = json.loads(anime['videos']) if anime['videos'] else {}
+                part_key = str(len(videos) + 1)
+                videos[part_key] = video_url
+                
+                # Agar yangi rasm bo'lsa, uni ham yangilash
+                if poster_url:
+                    conn.execute('UPDATE animes SET videos = ?, image = ? WHERE id = ?', 
+                                 (json.dumps(videos), poster_url, anime['id']))
+                else:
+                    conn.execute('UPDATE animes SET videos = ? WHERE id = ?', 
+                                 (json.dumps(videos), anime['id']))
+            else:
+                videos = {'1': video_url}
+                # Rasm bilan yangi anime qo'shish
+                conn.execute('INSERT INTO animes (title, image, genre, videos) VALUES (?, ?, ?, ?)',
+                             (title, poster_url, 'Action', json.dumps(videos)))
+            
+            conn.commit()
+            
+        elif poster_url and not anime:
+            # Agar faqat rasm kelsa va anime bazada bo'lmasa, uni yaratib qo'yish
+            conn.execute('INSERT INTO animes (title, image, genre, videos) VALUES (?, ?, ?, ?)',
+                         (title, poster_url, 'Action', json.dumps({})))
+            conn.commit()
+            
+        conn.close()
+            
+    return 'OK', 200
 
 if __name__ == '__main__':
     app.run(debug=True)
