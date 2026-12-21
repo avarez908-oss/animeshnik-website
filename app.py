@@ -78,6 +78,7 @@ def watch_episode(anime_id):
     abort(404)
 
 
+
         conn.close()
         return render_template('player.html', anime=anime, video_url=videos.get('1'))
     
