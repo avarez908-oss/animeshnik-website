@@ -44,7 +44,14 @@ def index():
 
 @app.route('/watch/<int:anime_id>')
 def watch_episode(anime_id):
-    conn = get_db()
+    videos_str = anime[videos']
+if videos _str:
+try:
+videos=json.loads(videos_str)
+except:
+videos =0
+else"
+videos =)
     anime = conn.execute('SELECT * FROM animes WHERE id = ?', (anime_id,)).fetchone()
     
     if anime:
