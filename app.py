@@ -44,18 +44,18 @@ def index():
 
 @app.route('/watch/<int:anime_id>')
 def watch_episode(anime_id):
-    videos_str = anime[videos']
-if videos _str:
-try:
-videos=json.loads(videos_str)
-except:
-videos =0
-else"
-videos =)
+    conn = get_db()
     anime = conn.execute('SELECT * FROM animes WHERE id = ?', (anime_id,)).fetchone()
     
     if anime:
-        videos = json.loads(anime['videos']) if anime['videos'] else {}
+        videos_str = anime['videos']
+        if videos_str:
+            try:
+                videos = json.loads(videos_str)
+            except:
+                videos = {}
+        else:
+            videos = {}
 
         if not videos.get('1'):
             try:
@@ -71,6 +71,13 @@ videos =)
                         conn.commit()
             except Exception as e:
                 print(f"Telegram API xatosi: {e}")
+
+        conn.close()
+        return render_template('player.html', anime=anime, video_url=videos.get('1'))
+    
+    conn.close()
+    abort(404)
+
 
         conn.close()
         return render_template('player.html', anime=anime, video_url=videos.get('1'))
