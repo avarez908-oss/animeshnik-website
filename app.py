@@ -1,4 +1,3 @@
-
 import os
 import json
 import sqlite3
@@ -70,21 +69,6 @@ def watch_episode(anime_id):
                         conn.commit()
             except Exception as e:
                 print(f"Telegram API xatosi: {e}")
-
-        conn.close()
-        return render_template('player.html', anime=anime, video_url=videos.get('1'))
-    
-    conn.close()
-    abort(404)
-
-
-
-        conn.close()
-        return render_template('player.html', anime=anime, video_url=videos.get('1'))
-    
-    conn.close()
-    abort(404)
-
 
         conn.close()
         return render_template('player.html', anime=anime, video_url=videos.get('1'))
