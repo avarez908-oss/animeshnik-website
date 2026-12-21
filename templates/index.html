@@ -61,7 +61,7 @@
 <div class="anime-grid">
 
     {% for anime in animes %}
-    <a href="/anime/{{ anime.id }}" class="anime-card anime-link">
+    <a href="/watch/{{ anime.id }}" class="anime-card anime-link">
 
         <img
             src="{{ url_for('static', filename='images/' ~ anime.image) }}"
