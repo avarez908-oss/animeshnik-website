@@ -47,15 +47,14 @@ def watch_episode(anime_id):
     conn = get_db()
     anime = conn.execute('SELECT * FROM animes WHERE id = ?', (anime_id,)).fetchone()
     
+    videos = {}
     if anime:
-        videos_str = anime['videos']
+        videos_str = anime.get('videos')
         if videos_str:
             try:
                 videos = json.loads(videos_str)
             except:
                 videos = {}
-        else:
-            videos = {}
 
         if not videos.get('1'):
             try:
@@ -71,6 +70,13 @@ def watch_episode(anime_id):
                         conn.commit()
             except Exception as e:
                 print(f"Telegram API xatosi: {e}")
+
+        conn.close()
+        return render_template('player.html', anime=anime, video_url=videos.get('1'))
+    
+    conn.close()
+    abort(404)
+
 
         conn.close()
         return render_template('player.html', anime=anime, video_url=videos.get('1'))
